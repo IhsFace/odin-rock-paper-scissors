@@ -1,3 +1,6 @@
+let humanScore = 0;
+let computerScore = 0;
+
 function getHumanChoice() {
   const choice = prompt("Choose rock, paper, or scissors:");
 
