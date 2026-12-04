@@ -1,9 +1,3 @@
-function getHumanChoice() {
-  const choice = prompt("Choose rock, paper, or scissors:");
-
-  return choice.toLowerCase();
-}
-
 function getComputerChoice() {
   const choices = ["rock", "paper", "scissors"];
   const randomIndex = Math.floor(Math.random() * choices.length);
@@ -12,45 +6,61 @@ function getComputerChoice() {
 }
 
 function playGame() {
+  const btnRock = document.querySelector("#rock");
+  const btnPaper = document.querySelector("#paper");
+  const btnScissors = document.querySelector("#scissors");
+  const divScore = document.querySelector("#score");
+  const divResults = document.querySelector("#results");
+
+  let gameOver = false;
   let humanScore = 0;
   let computerScore = 0;
 
+  divScore.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
+
   function playRound(humanChoice, computerChoice) {
+    if (gameOver) return;
+
     if (humanChoice === computerChoice) {
-      console.log("It's a draw!");
+      divResults.textContent = "It's a draw!";
     } else if (
       (humanChoice === "rock" && computerChoice === "scissors") ||
       (humanChoice === "paper" && computerChoice === "rock") ||
       (humanChoice === "scissors" && computerChoice === "paper")
     ) {
       humanScore++;
-      console.log(
-        `You win! ${humanChoice[0].toUpperCase() + humanChoice.slice(1)} beats ${computerChoice[0].toUpperCase() + computerChoice.slice(1)}.`,
-      );
+      divResults.textContent = `You win! ${humanChoice[0].toUpperCase() + humanChoice.slice(1)} beats ${computerChoice[0].toUpperCase() + computerChoice.slice(1)}.`;
     } else {
       computerScore++;
-      console.log(
-        `You lose! ${computerChoice[0].toUpperCase() + computerChoice.slice(1)} beats ${humanChoice[0].toUpperCase() + humanChoice.slice(1)}.`,
-      );
+      divResults.textContent = `You lose! ${computerChoice[0].toUpperCase() + computerChoice.slice(1)} beats ${humanChoice[0].toUpperCase() + humanChoice.slice(1)}.`;
+    }
+
+    divScore.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
+
+    if (humanScore === 5 || computerScore === 5) {
+      gameOver = true;
+
+      divScore.textContent = `Final score: You ${humanScore} - Computer ${computerScore}`;
+
+      if (humanScore > computerScore) {
+        divResults.textContent = "Congratulations! You won the game!";
+      } else if (computerScore > humanScore) {
+        divResults.textContent = "You lost the game!";
+      } else {
+        divResults.textContent = "The game is a draw!";
+      }
     }
   }
 
-  for (let i = 0; i < 5; i++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    playRound(humanSelection, computerSelection);
-  }
-
-  console.log(`Final score: You ${humanScore} - Computer ${computerScore}`);
-
-  if (humanScore > computerScore) {
-    console.log("Congratulations! You won the game!");
-  } else if (computerScore > humanScore) {
-    console.log("You lost the game!");
-  } else {
-    console.log("The game is a draw!");
-  }
+  btnRock.addEventListener("click", () => {
+    playRound("rock", getComputerChoice());
+  });
+  btnPaper.addEventListener("click", () => {
+    playRound("paper", getComputerChoice());
+  });
+  btnScissors.addEventListener("click", () => {
+    playRound("scissors", getComputerChoice());
+  });
 }
 
 playGame();
